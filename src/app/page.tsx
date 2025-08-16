@@ -1,15 +1,19 @@
 "use client";
 import React from "react";
-import HeroSection from "./components/heroSection/heroSection";
-import MiniAboutSection from "./components/miniAboutSection/miniAboutSection";
-import FeaturedProducts from "./components/featuredProducts/featuredProducts";
+import HeroSection from "./components/HeroSection/HeroSection";
+import MiniAboutSection from "./components/MiniAboutSection/MiniAboutSection";
+import FeaturedProjects from "./components/FeaturedProjects/FeaturedProjects";
+import Wrapper from "@/components/Wrapper/Wrapper";
+import Cta from "@/components/Cta/Cta";
 
 export default function Home() {
   return (
-    <main className="size-full flex flex-col">
+    <Wrapper>
       <HeroSection />
       <MiniAboutSection />
-      <FeaturedProducts />
-    </main>
+      <FeaturedProjects />
+      {/* <Testimonies /> */}
+      <Cta />
+    </Wrapper>
   );
 }

@@ -3,6 +3,8 @@
 import { motion, SpringOptions, useScroll, useSpring } from "motion/react";
 import { cn } from "@/lib/utils";
 import { RefObject } from "react";
+import useWindow from "@/hooks/useWindow";
+import { useSignals } from "@preact/signals-react/runtime";
 
 export type ScrollProgressProps = {
   className?: string;
@@ -11,12 +13,12 @@ export type ScrollProgressProps = {
 };
 
 const DEFAULT_SPRING_OPTIONS: SpringOptions = {
-  stiffness: 200,
-  damping: 50,
-  restDelta: 0.001,
+  stiffness: 100,
+  damping: 30,
 };
 
 export function ScrollProgress({ className, springOptions, containerRef }: ScrollProgressProps) {
+  useSignals();
   const { scrollYProgress } = useScroll({
     container: containerRef,
     layoutEffect: Boolean(containerRef?.current),
@@ -27,9 +29,11 @@ export function ScrollProgress({ className, springOptions, containerRef }: Scrol
     ...(springOptions ?? {}),
   });
 
+  const { scrollY } = useWindow();
+
   return (
     <motion.div
-      className={cn("inset-x-0 top-0 h-1 origin-left", className)}
+      className={cn("inset-x-0 top-0 h-1 origin-left", scrollY.value < 0.01 && "hidden", className)}
       style={{
         scaleX,
       }}

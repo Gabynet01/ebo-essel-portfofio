@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --bg-gradient-from: #2c3e50;
-  --bg-gradient-to: #000000;
-  --text-primary-main: white;
+  --text-primary-main: rgb(0, 5, 24);
+  --text-primary-accent: rgb(255, 255, 255);
+  --bg-primary-main: rgb(255, 255, 255);
+  --bg-primary-accent: rgb(19, 19, 19);
 }
 
 * {
@@ -23,4 +24,21 @@
 html,
 body {
   min-height: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }

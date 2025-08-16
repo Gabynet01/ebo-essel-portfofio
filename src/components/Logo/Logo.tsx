@@ -12,7 +12,7 @@ export function Logo({ className }: { className?: string }) {
         className
       )}
     >
-      <Magnet padding={5} magnetStrength={1}>
+      <Magnet padding={5} magnetStrength={3}>
         Ebo Essel
       </Magnet>
     </Link>

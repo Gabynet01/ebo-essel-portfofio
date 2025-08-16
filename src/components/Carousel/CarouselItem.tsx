@@ -1,3 +1,4 @@
+"use client";
 import { MotionValue, useTransform, motion } from "motion/react";
 import { SPRING_OPTIONS } from "./constants";
 import { CarouselItem } from "./Carousel";

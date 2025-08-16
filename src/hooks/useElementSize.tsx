@@ -12,6 +12,7 @@ export function useElementSize<T extends HTMLElement = HTMLElement>(ref: React.R
         height: element.offsetHeight,
       });
     }
+
     updateSize();
     const resizeObserver = new window.ResizeObserver(() => {
       updateSize();

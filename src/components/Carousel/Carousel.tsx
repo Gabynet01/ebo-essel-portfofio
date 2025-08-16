@@ -1,3 +1,4 @@
+"use client";
 import { JSX } from "react";
 import { motion } from "motion/react";
 import { GAP } from "./constants";
